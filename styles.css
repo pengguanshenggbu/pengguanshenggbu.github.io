@@ -341,22 +341,43 @@ a:focus-visible {
 
 /* About */
 
+.about-lead {
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  line-height: 1.62;
+  color: var(--text);
+  max-width: 64ch;
+  margin-bottom: 1.25rem;
+}
+
+.about-lead strong {
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .prose {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  font-size: 0.99rem;
+  gap: 1.05rem;
+  font-size: 0.98rem;
+  line-height: 1.76;
+  max-width: 68ch;
+  color: var(--text);
+}
+
+.prose strong {
+  font-weight: 600;
   color: var(--text);
 }
 
 .callout {
-  margin-top: 1.5rem;
-  padding: 1.1rem 1.35rem;
+  margin-top: 1.65rem;
+  padding: 1.25rem 1.4rem;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 .callout-label {
@@ -369,9 +390,43 @@ a:focus-visible {
   margin-bottom: 0.35rem;
 }
 
-.callout p {
-  font-size: 0.95rem;
+.focus-grid {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.focus-item {
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.focus-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.focus-title {
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--text);
+  line-height: 1.35;
+}
+
+.focus-desc {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
 /* Timeline */
@@ -925,7 +980,8 @@ a:focus-visible {
     gap: 2.85rem;
   }
 
-  .service-grid {
+  .service-grid,
+  .focus-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1016,9 +1072,23 @@ a:focus-visible {
   .interest-card,
   .talk-card,
   .service-item,
-  .callout {
+  .callout,
+  .focus-item {
     box-shadow: none;
     break-inside: avoid;
+  }
+
+  .focus-item {
+    background: transparent;
+  }
+
+  .about-lead {
+    font-size: 11pt;
+    max-width: none;
+  }
+
+  .prose {
+    max-width: none;
   }
 
   .site-footer {
