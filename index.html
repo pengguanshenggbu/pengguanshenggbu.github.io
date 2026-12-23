@@ -358,7 +358,15 @@
               data-filter="all"
               aria-pressed="true"
             >
-              All <span class="count">9</span>
+              All <span class="count">11</span>
+            </button>
+            <button
+              class="filter-btn"
+              type="button"
+              data-filter="working"
+              aria-pressed="false"
+            >
+              Working Papers <span class="count">2</span>
             </button>
             <button
               class="filter-btn"
@@ -378,6 +386,42 @@
             </button>
           </div>
         </header>
+
+        <div class="pub-group" data-category="working">
+          <h3 class="pub-group-title">Working Papers</h3>
+
+          <ol class="pub-list">
+            <li class="pub-card">
+              <div class="pub-badges">
+                <span class="badge badge-status">Working Paper</span>
+                <span class="badge badge-venue">Submitted to EJOR</span>
+              </div>
+              <h4 class="pub-title">
+                A Fast-Evaluation-Based Variable Neighborhood Search for the Orienteering Problem
+                with Multiple Drones
+              </h4>
+              <!-- Add authors line and preprint link here when available -->
+              <p class="pub-venue">
+                Working Paper, submitted to <em>European Journal of Operational Research</em>.
+              </p>
+            </li>
+
+            <li class="pub-card">
+              <div class="pub-badges">
+                <span class="badge badge-status">Working Paper</span>
+                <span class="badge badge-venue">Submitted to IJOC</span>
+              </div>
+              <h4 class="pub-title">
+                A ZDD-Based Labeling Algorithm with State Reoptimization for the Resource
+                Constrained Elementary Shortest Path Problem
+              </h4>
+              <!-- Add authors line and preprint link here when available -->
+              <p class="pub-venue">
+                Working Paper, submitted to <em>INFORMS Journal on Computing</em>.
+              </p>
+            </li>
+          </ol>
+        </div>
 
         <div class="pub-group" data-category="or">
           <h3 class="pub-group-title">Operations Research</h3>
