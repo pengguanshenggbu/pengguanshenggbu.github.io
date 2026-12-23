@@ -466,6 +466,18 @@
                   <span>Paper</span>
                 </a>
                 <button
+                  class="panel-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="instances-ejor-2025"
+                >
+                  <svg class="pub-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="2" />
+                    <path d="M4.5 5.5v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5M4.5 12v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12" fill="none" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  <span>Instances</span>
+                </button>
+                <button
                   class="bibtex-toggle"
                   type="button"
                   aria-expanded="false"
@@ -473,6 +485,75 @@
                 >
                   BibTeX
                 </button>
+              </div>
+              <div class="instances-panel" id="instances-ejor-2025" hidden>
+                <div class="instances-toolbar">
+                  <span class="bibtex-label">AEOS Benchmark Instances &middot; 62.3 MB (.rar)</span>
+                  <div class="instances-toolbar-actions">
+                    <a
+                      class="instances-action-link"
+                      href="data/DescriptionOfAEOSInstance.txt"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      README (.txt)
+                    </a>
+                    <a
+                      class="instances-download-btn"
+                      href="data/AEOSInstances.rar"
+                      download="AEOSInstances.rar"
+                    >
+                      <svg class="pub-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span>Download (.rar)</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="instances-body">
+                  <p>
+                    Contains <strong>6 configuration folders</strong> denoted as
+                    <code>Ta_mb_Dc</code> (<code>a</code> targets, <code>b</code> satellites,
+                    <code>c</code> days; <strong>20 randomly generated instances</strong> each,
+                    indexed as in the paper), together with <code>InstanceSettings</code> (value
+                    ranges for profits and durations, target geographic coordinates, and six sets of
+                    satellite orbital parameters, where the top <code>m</code> rows are used for
+                    <code>m &le; 6</code>).
+                  </p>
+                  <p>
+                    Each instance folder contains one <code>LookAngle</code> folder and three text
+                    files (<code>Access</code>, <code>Statistic</code>, and <code>Targets</code>):
+                  </p>
+                  <dl class="instances-schema">
+                    <div class="schema-row">
+                      <dt>Targets</dt>
+                      <dd>
+                        Information of all targets. Columns:
+                        <code>(TargetId, Latitude, Longitude, Profit, Duration)</code>.
+                      </dd>
+                    </div>
+                    <div class="schema-row">
+                      <dt>Access</dt>
+                      <dd>
+                        Time windows of each target with associated orbit and satellite (at most
+                        one window per target per orbit for a given satellite). Columns:
+                        <code>(TargetId, WindowId, StartTime, EndTime, WindowDuration, Profit, Duration, OrbitId, SateId)</code>.
+                      </dd>
+                    </div>
+                    <div class="schema-row">
+                      <dt>Statistic</dt>
+                      <dd>Summary statistics of the instance.</dd>
+                    </div>
+                    <div class="schema-row">
+                      <dt>LookAngle/</dt>
+                      <dd>
+                        Look angle files named by <code>WindowId</code>, recording per-second
+                        attitude within each time window. Columns:
+                        <code>(Moment, Roll, Pitch, Yaw)</code>.
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
               <div class="bibtex-panel" id="bib-ejor-2025" hidden>
                 <div class="bibtex-toolbar">

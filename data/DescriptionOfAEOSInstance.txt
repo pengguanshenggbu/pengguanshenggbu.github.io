@@ -1,0 +1,30 @@
+This is a description file for the Agile Earth Observtion Satellite (AEOSs) instances used in the paper  "Branch-and-Cut-and-Price for Agile Earth Observation Satellite Scheduling".
+*****************************
+*      AEOS   instance       *
+*****************************
+
+The package contains six folders with each represents a set of instances with the same configuration and a text file. The configuration is denoted by the name of the folder, "Ta_mb_Dc", where:
+   "a"  =  the number of targets
+   "b"  =  the number of satellites 
+   "c"   = the number of days.
+
+The text file 'InstanceSettings' gives the value range of generating profits and durations, the geographic coordinate range for targets, and the six orbital parameters  for six satellites. If m(m<=6) satellites are included in the instance, then the top m rows of parameters  are used.
+
+Each configuration has 20 randomly generated instances, where their folder name correspond to their indices that used in the paper.
+
+Each folder inside representing an instance, there is one folder 'LookAngle' and three text files named 'Access', 'Statistic' and 'Targets'.
+
+'Targets' file constains the infomation of all the targets.
+-The columns are (TargetId, Latitude, Longitude, Profit, Duration).
+
+'Access' file provides the time windows infomation of each target, as well as the corresponding orbit and satellite they associated with. Each target may have multiple time windows for a given satellite  and each target have at most one time window during one orbit (a cycle around the Earth).
+-The columns are (TargetId, WindowId, StartTime, EndTime, WindowDuration, Profit, Duration, OrbitId, SateId).
+
+The 'Statistic' file reports the statistics of the instances.
+
+The 'LookAngle' folder contains the look angle data for all the time windows. The file name represents the id of the time window. Each file inside records the look angle (Roll,Pitch,Yaw) for each second within the time window.
+-The columns are (Moment, Roll, Pitch, Yaw).
+
+
+
+

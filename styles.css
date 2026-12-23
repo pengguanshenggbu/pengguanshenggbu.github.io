@@ -708,7 +708,8 @@ a:focus-visible {
 }
 
 .pub-link,
-.bibtex-toggle {
+.bibtex-toggle,
+.panel-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -727,7 +728,9 @@ a:focus-visible {
 
 .pub-link:hover,
 .bibtex-toggle:hover,
-.bibtex-toggle[aria-expanded="true"] {
+.bibtex-toggle[aria-expanded="true"],
+.panel-toggle:hover,
+.panel-toggle[aria-expanded="true"] {
   background-color: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent);
@@ -737,6 +740,128 @@ a:focus-visible {
   width: 12px;
   height: 12px;
   flex-shrink: 0;
+}
+
+.instances-panel {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--code-bg);
+}
+
+.instances-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+}
+
+.instances-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.instances-action-link,
+.instances-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.24rem 0.6rem;
+  border-radius: 5px;
+  text-decoration: none;
+  line-height: 1.2;
+  transition: all 0.15s ease;
+}
+
+.instances-action-link {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.instances-action-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.instances-download-btn {
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.instances-download-btn:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .instances-download-btn {
+  color: #0f172a;
+}
+
+[data-theme="dark"] .instances-download-btn:hover {
+  color: #0f172a;
+}
+
+.instances-body {
+  padding: 1rem 1.1rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.instances-body code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.instances-schema {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 0.25rem;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.schema-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding-top: 0.45rem;
+}
+
+.schema-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.schema-row dd {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.55;
 }
 
 .bibtex-panel {
@@ -1054,6 +1179,7 @@ a:focus-visible {
   .sidebar-controls,
   .filter-bar,
   .pub-actions,
+  .instances-panel,
   .bibtex-panel,
   .back-to-top,
   .skip-link {

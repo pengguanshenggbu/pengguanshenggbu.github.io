@@ -56,17 +56,31 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* ------------------------------------------------------------------------
-     BibTeX Expand / Collapse
+     BibTeX & Instances Panel Expand / Collapse
      ------------------------------------------------------------------------ */
-  const bibButtons = document.querySelectorAll(".bibtex-toggle");
+  const panelButtons = document.querySelectorAll(".bibtex-toggle, .panel-toggle");
 
-  bibButtons.forEach((btn) => {
+  panelButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const panelId = btn.getAttribute("aria-controls");
       const panel = panelId ? document.getElementById(panelId) : null;
       if (!panel) return;
 
       const isExpanded = btn.getAttribute("aria-expanded") === "true";
+
+      if (!isExpanded) {
+        const card = btn.closest(".pub-card");
+        if (card) {
+          card.querySelectorAll(".bibtex-toggle, .panel-toggle").forEach((otherBtn) => {
+            if (otherBtn === btn) return;
+            const otherId = otherBtn.getAttribute("aria-controls");
+            const otherPanel = otherId ? document.getElementById(otherId) : null;
+            otherBtn.setAttribute("aria-expanded", "false");
+            if (otherPanel) otherPanel.hidden = true;
+          });
+        }
+      }
+
       btn.setAttribute("aria-expanded", String(!isExpanded));
       panel.hidden = isExpanded;
     });
