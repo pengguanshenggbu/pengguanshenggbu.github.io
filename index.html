@@ -661,6 +661,18 @@
                   <span>Paper</span>
                 </a>
                 <button
+                  class="panel-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="instances-cor-2020"
+                >
+                  <svg class="pub-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="2" />
+                    <path d="M4.5 5.5v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5M4.5 12v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12" fill="none" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  <span>Instances</span>
+                </button>
+                <button
                   class="bibtex-toggle"
                   type="button"
                   aria-expanded="false"
@@ -668,6 +680,78 @@
                 >
                   BibTeX
                 </button>
+              </div>
+              <div class="instances-panel" id="instances-cor-2020" hidden>
+                <div class="instances-toolbar">
+                  <span class="bibtex-label">TDOPTDP Benchmark Instances &middot; 16.6 MB (.rar)</span>
+                  <div class="instances-toolbar-actions">
+                    <a
+                      class="instances-action-link"
+                      href="data/DescriptionOfTDOPTDPInstance.txt"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      README (.txt)
+                    </a>
+                    <a
+                      class="instances-download-btn"
+                      href="data/Updated_instanceTDOPTDP.rar"
+                      download="Updated_instanceTDOPTDP.rar"
+                    >
+                      <svg class="pub-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span>Download (.rar)</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="instances-body">
+                  <p>
+                    Contains <strong>two instance sets</strong> (<code>ChineseAreaInstance</code>
+                    and <code>high-density ChineseAreaInstance</code>). For each target, maximum
+                    profit and service duration are uniformly generated integers in
+                    <code>[1, 10]</code> and <code>[15, 30]</code> seconds, respectively.
+                    Per-second profits within each time window are computed using Equation (1) in
+                    the paper, rounded to four decimal places.
+                  </p>
+                  <p>
+                    Each instance folder includes several orbit files and a <code>LookAngle</code>
+                    folder:
+                  </p>
+                  <dl class="instances-schema">
+                    <div class="schema-row">
+                      <dt>ChineseAreaInstance/</dt>
+                      <dd>
+                        Targets evenly distributed over <code>3&deg;N&ndash;53&deg;N, 74&deg;E&ndash;133&deg;E</code>
+                        (mainly in China). Used in Tables 2 and 4 of the paper.
+                      </dd>
+                    </div>
+                    <div class="schema-row">
+                      <dt>high-density ChineseAreaInstance/</dt>
+                      <dd>
+                        Targets distributed in a quarter subregion
+                        (<code>28&deg;N&ndash;53&deg;N, 103&deg;E&ndash;133&deg;E</code>). Used in
+                        Table 3 of the paper.
+                      </dd>
+                    </div>
+                    <div class="schema-row">
+                      <dt>Orbit*.txt</dt>
+                      <dd>
+                        Time windows of each target visible during that orbit (each time window is
+                        a task, identified by <code>Task ID</code>). Columns:
+                        <code>(Task ID, Target ID, profit, duration, Window start time, Window end Time)</code>.
+                      </dd>
+                    </div>
+                    <div class="schema-row">
+                      <dt>LookAngle/</dt>
+                      <dd>
+                        Look angle files named by time-window ID, recording per-second attitude
+                        within each time window. Columns:
+                        <code>(Task ID, Moment, Roll, Pitch, Yaw)</code>.
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
               <div class="bibtex-panel" id="bib-cor-2020" hidden>
                 <div class="bibtex-toolbar">

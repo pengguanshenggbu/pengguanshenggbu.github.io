@@ -1,0 +1,22 @@
+This is a description file for the Agile Earth Observtion Satellite (AEOSs) instances used in the paper  "An exact algorithm for agile earth observation satellite scheduling with time-dependent profits".
+**********************************************************
+*      AEOS instance  with time-dependent profits     *
+**********************************************************
+
+The package contains two types of instances (two folders): 
+-'ChineseAreaInstance' represents the instances where targets evenly distributed in a specified rectangle area (3◦N-53◦N and 74◦E-133◦E) which is mainly in China. The instances are used in Table 2 and 4 in the paper.
+
+-'high-density ChineseAreaInstance' represents the instances where the distribution of targets are only a quarter part of the above-mentioned area (28◦N-53◦N and 103◦E-133◦E). The instances are used in Table 3 in the paper.
+
+The maximum profit and the service time of each target are uniformly generated integers respectively from [1,10] and [15,30] in seconds.
+
+The profits for each second in a time window is calcuated using equation (1) in the paper, rounding to four decimal places.
+
+ Each instance folder includes several orbit files and a folder 'LookAngle':
+ - Each orbit file provides the time windows infomation of each target visible during that orbit.
+   Columns are (Task ID, Target ID, profit, duration,Window start time, Window end Time).
+   Each time window is a task, and thus TaskID is the id of time window. 
+
+- The 'LookAngle' folder contains the look angle data for all the time windows. The file name represents the id of the time window.     Each file inside records the look angle (Roll,Pitch,Yaw) for each second within the time window.
+  Columns are (Task ID, Moment, Roll, Pitch, Yaw).
+
